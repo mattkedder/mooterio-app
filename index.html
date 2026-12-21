@@ -165,8 +165,40 @@
   footer a { color: var(--text2); }
   footer .heart { color: var(--green); }
   footer a.me { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 700; text-decoration: none; vertical-align: middle; }
-  footer a.me img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+  footer a.me img { width: 20px; height: 20px; border-radius: 48%; object-fit: cover; }
   footer a.me:hover { color: var(--green); }
+
+  /* ---------- Neon lime ambience ---------- */
+  .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .amb i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .22; will-change: transform; }
+  .amb i:nth-child(1) { width: 520px; height: 520px; left: -160px; top: -140px; background: radial-gradient(circle, #94D206 0%, rgba(148,210,6,0) 68%); animation: drift1 22s ease-in-out infinite alternate; }
+  .amb i:nth-child(2) { width: 460px; height: 460px; right: -170px; top: 38vh; background: radial-gradient(circle, #C6F65A 0%, rgba(198,246,90,0) 68%); opacity: .14; animation: drift2 26s ease-in-out infinite alternate; }
+  .amb i:nth-child(3) { width: 600px; height: 600px; left: 20vw; bottom: -360px; background: radial-gradient(circle, #6FA800 0%, rgba(111,168,0,0) 70%); opacity: .18; animation: drift1 30s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { transform: translate(90px, 70px) scale(1.12); } }
+  @keyframes drift2 { to { transform: translate(-80px, -60px) scale(1.08); } }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(148,210,6,.65), transparent); box-shadow: 0 0 12px rgba(148,210,6,.6); }
+  h1 .w:nth-child(2) { text-shadow: 0 0 18px rgba(148,210,6,.55), 0 0 46px rgba(148,210,6,.3); }
+  .lvl { text-shadow: 0 0 12px rgba(148,210,6,.5); }
+  .lvl::before { box-shadow: 0 0 10px rgba(148,210,6,.9); }
+  .xp-fill { box-shadow: 0 0 10px rgba(198,246,90,.7); }
+  .lv { box-shadow: 0 0 0 3px rgba(148,210,6,.18), 0 0 18px rgba(148,210,6,.45); }
+  .btn-primary { box-shadow: 0 6px 0 #5E8A00, 0 0 34px rgba(148,210,6,.45), 0 18px 50px rgba(148,210,6,.3); animation: neon 2.8s ease-in-out infinite; }
+  @keyframes neon { 50% { box-shadow: 0 6px 0 #5E8A00, 0 0 54px rgba(148,210,6,.7), 0 18px 60px rgba(148,210,6,.4); } }
+  .skill:hover .hex { box-shadow: 0 0 24px rgba(148,210,6,.6); filter: drop-shadow(0 0 10px rgba(148,210,6,.7)); }
+  .counter.hot b { text-shadow: 0 0 12px rgba(198,246,90,.7); }
+  @media (prefers-reduced-motion: reduce) { .amb i, .btn-primary { animation: none; } }
+
+  /* ---------- Footer with cycling pattern ---------- */
+  footer { position: relative; overflow: hidden; isolation: isolate; padding: 150px 0 46px !important; }
+  footer::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .26;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 fill=%22none%22 stroke=%22%2394D206%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E %3Cg transform=%22translate(10 18)%22%3E%3Ccircle cx=%2212%22 cy=%2226%22 r=%2211%22/%3E%3Ccircle cx=%2252%22 cy=%2226%22 r=%2211%22/%3E%3Cpath d=%22M12 26 24 6h20l8 20M24 6l10 20h-22M30 2h-8M44 6l-2-6h7%22/%3E%3Ccircle cx=%2234%22 cy=%2226%22 r=%222.5%22/%3E%3C/g%3E %3Cg transform=%22translate(108 20)%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2212%22 stroke-dasharray=%223.2 2.8%22 stroke-width=%225%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%224%22/%3E%3C/g%3E %3Cg transform=%22translate(92 96)%22%3E%3Cpath d=%22M0 34 16 10l10 14 8-10 22 20%22/%3E%3Cpath d=%22M14 13l2-3 2 3%22/%3E%3C/g%3E %3Cg transform=%22translate(14 96)%22%3E%3Cpath d=%22M4 40c10-2 6-16 18-18s8-14 20-16%22/%3E%3Ccircle cx=%224%22 cy=%2240%22 r=%223.5%22/%3E%3Cpath d=%22M40 0v12M40 0h10l-3 3 3 3H40%22/%3E%3C/g%3E %3Cg transform=%22translate(70 66)%22 stroke-width=%221.8%22%3E%3Cpath d=%22M0 8h14M4 2h10M2 14h12%22/%3E%3C/g%3E %3C/svg%3E") repeat center bottom / 160px 160px;
+    -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 95%); mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+    animation: roll 40s linear infinite; }
+  footer::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -120px; height: 220px; z-index: -1; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(148,210,6,.28), rgba(148,210,6,0) 70%); filter: blur(20px); }
+  footer .wrap { position: relative; }
+  @keyframes roll { to { background-position: 160px bottom; } }
+  @media (prefers-reduced-motion: reduce) { footer::before { animation: none; } }
 
   /* Toasts and confetti */
   .toasts { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 50; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; width: min(92vw, 380px); }
@@ -211,7 +243,6 @@
   <div class="hero">
     <div class="wrap">
       <div class="copy">
-        <span class="chip"><span class="dot"></span><span data-i18n="chip">Quest baru tersedia</span></span>
         <h1><span class="w" data-i18n="h1a">Gowes.</span> <span class="w" data-i18n="h1b">Muter.</span> <span class="w" data-i18n="h1c">Naik level.</span></h1>
         <p class="lead" data-i18n="lead">Ubah HP lama jadi cycle computer. Setiap jalan yang kamu lewati membuka peta, menambah XP, dan membuka badge. Gratis, offline, tanpa akun.</p>
         <div class="cta">
@@ -318,6 +349,8 @@
     </div>
   </section>
 </main>
+
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <footer>
   <div class="wrap">
