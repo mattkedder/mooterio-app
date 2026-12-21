@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mooterio · Cycle computer offline untuk Android</title>
+<meta name="description" content="Mooterio: cycle computer offline gratis untuk HP Android. Rekam gowes, lihat statistik, jelajahi peta, rencanakan rute. Tanpa akun, data tetap di HP kamu.">
+<meta name="theme-color" content="#0E1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mooterio · Offline cycle computer for Android">
+<meta property="og:description" content="Gratis, tanpa akun, data tetap di HP kamu. Free, no account, your data stays on your phone.">
+<meta property="og:image" content="https://mattkedder.github.io/mooterio-app/img/og.png">
+<meta property="og:url" content="https://mattkedder.github.io/mooterio-app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #0E1216; --surface: #171D23; --surface2: #1F272E; --line: #2A333B;
+    --text: #F0F4F6; --text2: #96A0A8; --green: #94D206; --green-soft: #26331A; --on-green: #101418;
+    --radius: 22px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* Top bar */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(14,18,22,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -.02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; }
+  .brand b { color: var(--green); }
+  .lang { display: flex; background: var(--surface); border-radius: 999px; padding: 4px; }
+  .lang button { border: 0; background: none; color: var(--text2); font: 600 14px/1 inherit; font-family: inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 40px 0 30px; }
+  .hero::before { content: ""; position: absolute; inset: 30% -20% -40% 20%; background: radial-gradient(closest-side, rgba(148,210,6,.22), transparent); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; } .hero { padding: 70px 0 50px; } }
+  .badge { display: inline-flex; gap: 8px; align-items: center; background: var(--green-soft); color: #C6F65A; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(38px, 7vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 16px 0 14px; }
+  h1 em { font-style: normal; color: var(--green); }
+  .lead { color: var(--text2); font-size: 19px; margin: 0 0 26px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; border-radius: 999px; padding: 16px 26px; }
+  .btn-primary { background: var(--green); color: var(--on-green); box-shadow: 0 10px 30px rgba(148,210,6,.25); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-ghost { background: var(--surface); color: var(--text); font-weight: 700; font-size: 16px; padding: 14px 20px; }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { color: var(--text2); font-size: 14px; margin-top: 12px; }
+  .points { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: var(--text2); font-size: 15px; padding: 0; list-style: none; }
+  .points li::before { content: "✓"; color: var(--green); font-weight: 800; margin-right: 7px; }
+
+  .phones { display: flex; justify-content: center; gap: 0; }
+  .phone { width: 46%; max-width: 250px; border-radius: 30px; padding: 7px; background: #323A42; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .phone img { border-radius: 24px; width: 100%; }
+  .phones .phone:first-child { transform: translateY(26px) rotate(-3deg); margin-right: -14px; }
+  .phones .phone:last-child { transform: rotate(3deg); }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(28px, 4.6vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 10px; }
+  .sub { color: var(--text2); margin: 0 0 30px; max-width: 36em; }
+
+  .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 22px 18px; margin: 0 -22px; scrollbar-width: thin; }
+  .shot { flex: 0 0 auto; width: 230px; margin: 0; scroll-snap-align: start; }
+  .shot .phone { width: 100%; max-width: none; transform: none; box-shadow: 0 16px 34px rgba(0,0,0,.4); }
+  .shot p { margin: 12px 4px 0; font-weight: 700; font-size: 15px; }
+  .shot span { display: block; color: var(--text2); font-weight: 400; font-size: 14px; }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 22px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 13px; background: var(--green-soft); color: #C6F65A; display: grid; place-items: center; margin-bottom: 14px; }
+  .card .ic svg { width: 23px; height: 23px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--text2); font-size: 15px; }
+
+  .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; background: var(--surface); border-radius: var(--radius); padding: 18px 20px 18px 66px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: var(--on-green); font-weight: 800; display: grid; place-items: center; }
+  .steps b { display: block; margin-bottom: 2px; }
+  .steps span { color: var(--text2); font-size: 15px; }
+
+  details { background: var(--surface); border-radius: var(--radius); padding: 0 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 18px; color: var(--text2); }
+
+  .final { text-align: center; background: linear-gradient(180deg, var(--surface), var(--bg)); border-radius: 32px; padding: 48px 22px; }
+  .final .cta { justify-content: center; }
+  .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+  .social a { text-decoration: none; background: var(--surface2); border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 15px; }
+  .social a:hover { background: var(--line); }
+
+  footer { color: var(--text2); font-size: 14px; text-align: center; padding: 30px 0 50px; }
+  footer a { color: var(--text2); }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>mooterio<b>.</b></span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge" data-i18n="badge">Gratis · Android</span>
+        <h1 data-i18n-html="h1">Cycle computer <em>offline</em> di HP Android kamu</h1>
+        <p class="lead" data-i18n="lead">Rekam gowes, lihat progres, jelajahi peta, dan ikuti rute. Tanpa akun, tanpa langganan. Semua data tetap di HP kamu.</p>
+        <div class="cta">
+          <a class="btn btn-primary dl" href="https://github.com/mattkedder/mooterio-app/releases/latest/download/mooterio.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-i18n="download">Download APK</span>
+          </a>
+          <a class="btn btn-ghost" href="#install" data-i18n="howto">Cara install</a>
+        </div>
+        <div class="meta"><span data-i18n="meta">Versi</span> <span class="ver">1.1.0</span> · ±47 MB · Android 7+</div>
+        <ul class="points">
+          <li data-i18n="p1">Bisa offline</li>
+          <li data-i18n="p2">Tanpa akun</li>
+          <li data-i18n="p3">Tanpa iklan</li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="img/sum1.webp" alt="" width="480" height="975"></div>
+        <div class="phone"><img src="img/home.webp" alt="" width="480" height="975"></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="shotsTitle">Lihat isinya</h2>
+      <p class="sub" data-i18n="shotsSub">Tampilan asli aplikasi. Geser untuk melihat semua layar.</p>
+      <div class="shots">
+        <figure class="shot"><div class="phone"><img src="img/home.webp" alt="Home" loading="lazy" width="480" height="975"></div><p data-i18n-html="s1"><span></span></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/sum1.webp" alt="Ride summary" loading="lazy" width="480" height="975"></div><p data-i18n-html="s2"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/sum2.webp" alt="Elevation and records" loading="lazy" width="480" height="975"></div><p data-i18n-html="s3"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/stats8.webp" alt="Stats" loading="lazy" width="480" height="975"></div><p data-i18n-html="s4"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/stats2.webp" alt="Records and health" loading="lazy" width="480" height="975"></div><p data-i18n-html="s5"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/exp1.webp" alt="Explorer" loading="lazy" width="480" height="975"></div><p data-i18n-html="s6"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/exp2.webp" alt="Badges" loading="lazy" width="480" height="975"></div><p data-i18n-html="s7"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/route.webp" alt="Route" loading="lazy" width="480" height="975"></div><p data-i18n-html="s8"></p></figure>
+        <figure class="shot"><div class="phone"><img src="img/share.webp" alt="Share card" loading="lazy" width="480" height="975"></div><p data-i18n-html="s9"></p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="featTitle">Yang bisa dilakukan</h2>
+      <p class="sub" data-i18n="featSub">Dibuat untuk HP Android lama yang dipasang di setang.</p>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div><h3 data-i18n="f1t">Rekam gowes</h3><p data-i18n="f1d">Kecepatan, jarak, waktu, tanjakan, dan kalori. Tetap merekam walau layar mati.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3 data-i18n="f2t">Statistik dan target</h3><p data-i18n="f2d">Target mingguan, streak, rekor pribadi, dan grafik 8 minggu.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></div><h3 data-i18n="f3t">Explorer</h3><p data-i18n="f3d">Setiap jalan yang kamu lewati menyala di peta. Naik level dan kumpulkan badge.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div><h3 data-i18n="f4t">Rute dan navigasi</h3><p data-i18n="f4d">Rencanakan atau import rute GPX, lihat tanjakannya, lalu ikuti belokan demi belokan.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></div><h3 data-i18n="f5t">Bagikan</h3><p data-i18n="f5d">Kartu gowes untuk story, plus file GPX untuk Strava dan Komoot.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3 data-i18n="f6t">Privat dan aman</h3><p data-i18n="f6d">Tanpa akun dan tanpa server. Backup ke file kapan saja, restore di HP baru.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2 data-i18n="instTitle">Cara install</h2>
+      <p class="sub" data-i18n="instSub">Aplikasi ini belum ada di Play Store, jadi install langsung dari file APK. Cukup sekali.</p>
+      <ol class="steps">
+        <li><b data-i18n="i1t">Download APK</b><span data-i18n="i1d">Buka halaman ini di HP Android, lalu tekan tombol Download.</span></li>
+        <li><b data-i18n="i2t">Buka file-nya</b><span data-i18n="i2d">Tekan notifikasi download, atau buka mooterio.apk dari folder Download.</span></li>
+        <li><b data-i18n="i3t">Izinkan install</b><span data-i18n="i3d">Jika muncul "Install aplikasi tidak dikenal", izinkan untuk browser atau aplikasi file kamu.</span></li>
+        <li><b data-i18n="i4t">Lewati peringatan Play Protect</b><span data-i18n="i4d">Play Protect bisa memberi peringatan karena aplikasi ini dari luar Play Store. Pilih "Detail selengkapnya", lalu "Tetap install".</span></li>
+        <li><b data-i18n="i5t">Mulai gowes</b><span data-i18n="i5d">Izinkan akses lokasi dan notifikasi, lalu tekan Start ride.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="faqTitle">Pertanyaan</h2>
+      <details><summary data-i18n="q1">Apakah gratis?</summary><p data-i18n="a1">Ya, gratis. Tanpa iklan, tanpa langganan, tanpa akun.</p></details>
+      <details><summary data-i18n="q2">Data saya disimpan di mana?</summary><p data-i18n="a2">Hanya di HP kamu. Mooterio tidak punya server, jadi tidak ada data yang dikirim ke siapa pun. Gunakan Settings → Back up rides untuk menyimpan salinan.</p></details>
+      <details><summary data-i18n="q3">Bagaimana cara update?</summary><p data-i18n="a3">Download APK terbaru dari halaman ini dan install di atas versi lama. Semua data gowes tetap tersimpan.</p></details>
+      <details><summary data-i18n="q4">Butuh internet?</summary><p data-i18n="a4">Merekam gowes bisa sepenuhnya offline. Internet hanya dibutuhkan untuk merencanakan rute dan memuat peta area baru.</p></details>
+      <details><summary data-i18n="q5">HP apa saja yang bisa?</summary><p data-i18n="a5">HP Android 7 ke atas dengan prosesor 64-bit (hampir semua HP sejak 2017). Belum tersedia untuk iPhone.</p></details>
+      <details><summary data-i18n="q6">Kenapa ada peringatan keamanan saat install?</summary><p data-i18n="a6">Android memberi peringatan untuk semua aplikasi dari luar Play Store. Mooterio hanya meminta izin lokasi (untuk merekam) dan notifikasi (untuk tanda sedang merekam).</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2 data-i18n="finalTitle">Siap gowes?</h2>
+        <p class="sub" style="margin: 0 auto 26px" data-i18n="finalSub">Gratis untuk semua pesepeda. Kalau suka, follow untuk update fitur berikutnya.</p>
+        <div class="cta">
+          <a class="btn btn-primary dl" href="https://github.com/mattkedder/mooterio-app/releases/latest/download/mooterio.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-i18n="download">Download APK</span>
+          </a>
+        </div>
+        <!-- Social links: fill in href to show a link; empty ones stay hidden. -->
+        <div class="social" id="social">
+          <a data-social href="" target="_blank" rel="noopener">Threads</a>
+          <a data-social href="" target="_blank" rel="noopener">Instagram</a>
+          <a data-social href="" target="_blank" rel="noopener">TikTok</a>
+          <a data-social href="" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot">Dibuat untuk pesepeda, oleh pesepeda.</span>
+    · <a href="https://github.com/mattkedder/mooterio-app/releases" data-i18n="allver">Semua versi</a>
+    · <span data-i18n="map">Peta</span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+  </div>
+</footer>
+
+<script>
+const T = {
+  id: {
+    title: 'Mooterio · Cycle computer offline untuk Android',
+    badge: 'Gratis · Android',
+    h1: 'Cycle computer <em>offline</em> di HP Android kamu',
+    lead: 'Rekam gowes, lihat progres, jelajahi peta, dan ikuti rute. Tanpa akun, tanpa langganan. Semua data tetap di HP kamu.',
+    download: 'Download APK', howto: 'Cara install', meta: 'Versi',
+    p1: 'Bisa offline', p2: 'Tanpa akun', p3: 'Tanpa iklan',
+    shotsTitle: 'Lihat isinya', shotsSub: 'Tampilan asli aplikasi. Geser untuk melihat semua layar.',
+    s1: 'Sekali tekan, langsung gowes<span>Status GPS dan target mingguan</span>',
+    s2: 'Ringkasan gowes<span>Jarak, waktu, kecepatan, kalori</span>',
+    s3: 'Tanjakan dan rekor<span>Profil elevasi, rekor baru, XP</span>',
+    s4: 'Progres kamu<span>Grafik 8 minggu dan streak</span>',
+    s5: 'Rekor dan kesehatan<span>Rekor pribadi dan kalori</span>',
+    s6: 'Explorer<span>Jalan yang kamu lewati menyala</span>',
+    s7: 'Badge dan spot<span>Badge bertingkat, spot favorit</span>',
+    s8: 'Rute<span>Jarak, tanjakan, belokan</span>',
+    s9: 'Kartu untuk dibagikan<span>Gelap, terang, atau transparan</span>',
+    featTitle: 'Yang bisa dilakukan', featSub: 'Dibuat untuk HP Android lama yang dipasang di setang.',
+    f1t: 'Rekam gowes', f1d: 'Kecepatan, jarak, waktu, tanjakan, dan kalori. Tetap merekam walau layar mati.',
+    f2t: 'Statistik dan target', f2d: 'Target mingguan, streak, rekor pribadi, dan grafik 8 minggu.',
+    f3t: 'Explorer', f3d: 'Setiap jalan yang kamu lewati menyala di peta. Naik level dan kumpulkan badge.',
+    f4t: 'Rute dan navigasi', f4d: 'Rencanakan atau import rute GPX, lihat tanjakannya, lalu ikuti belokan demi belokan.',
+    f5t: 'Bagikan', f5d: 'Kartu gowes untuk story, plus file GPX untuk Strava dan Komoot.',
+    f6t: 'Privat dan aman', f6d: 'Tanpa akun dan tanpa server. Backup ke file kapan saja, restore di HP baru.',
+    instTitle: 'Cara install', instSub: 'Aplikasi ini belum ada di Play Store, jadi install langsung dari file APK. Cukup sekali.',
+    i1t: 'Download APK', i1d: 'Buka halaman ini di HP Android, lalu tekan tombol Download.',
+    i2t: 'Buka file-nya', i2d: 'Tekan notifikasi download, atau buka mooterio.apk dari folder Download.',
+    i3t: 'Izinkan install', i3d: 'Jika muncul "Install aplikasi tidak dikenal", izinkan untuk browser atau aplikasi file kamu.',
+    i4t: 'Lewati peringatan Play Protect', i4d: 'Play Protect bisa memberi peringatan karena aplikasi ini dari luar Play Store. Pilih "Detail selengkapnya", lalu "Tetap install".',
+    i5t: 'Mulai gowes', i5d: 'Izinkan akses lokasi dan notifikasi, lalu tekan Start ride.',
+    faqTitle: 'Pertanyaan',
+    q1: 'Apakah gratis?', a1: 'Ya, gratis. Tanpa iklan, tanpa langganan, tanpa akun.',
+    q2: 'Data saya disimpan di mana?', a2: 'Hanya di HP kamu. Mooterio tidak punya server, jadi tidak ada data yang dikirim ke siapa pun. Gunakan Settings → Back up rides untuk menyimpan salinan.',
+    q3: 'Bagaimana cara update?', a3: 'Download APK terbaru dari halaman ini dan install di atas versi lama. Semua data gowes tetap tersimpan.',
+    q4: 'Butuh internet?', a4: 'Merekam gowes bisa sepenuhnya offline. Internet hanya dibutuhkan untuk merencanakan rute dan memuat peta area baru.',
+    q5: 'HP apa saja yang bisa?', a5: 'HP Android 7 ke atas dengan prosesor 64-bit (hampir semua HP sejak 2017). Belum tersedia untuk iPhone.',
+    q6: 'Kenapa ada peringatan keamanan saat install?', a6: 'Android memberi peringatan untuk semua aplikasi dari luar Play Store. Mooterio hanya meminta izin lokasi (untuk merekam) dan notifikasi (untuk tanda sedang merekam).',
+    finalTitle: 'Siap gowes?', finalSub: 'Gratis untuk semua pesepeda. Kalau suka, follow untuk update fitur berikutnya.',
+    foot: 'Dibuat untuk pesepeda, oleh pesepeda.', allver: 'Semua versi', map: 'Peta',
+  },
+  en: {
+    title: 'Mooterio · Offline cycle computer for Android',
+    badge: 'Free · Android',
+    h1: 'An <em>offline</em> cycle computer for your Android phone',
+    lead: 'Record rides, track progress, explore the map and follow routes. No account, no subscription. All your data stays on your phone.',
+    download: 'Download APK', howto: 'How to install', meta: 'Version',
+    p1: 'Works offline', p2: 'No account', p3: 'No ads',
+    shotsTitle: 'Take a look', shotsSub: 'Real screens from the app. Swipe to see them all.',
+    s1: 'One tap to ride<span>GPS status and weekly goal</span>',
+    s2: 'Ride summary<span>Distance, time, speed, calories</span>',
+    s3: 'Climbs and records<span>Elevation, new records, XP</span>',
+    s4: 'Your progress<span>8-week chart and streaks</span>',
+    s5: 'Records and health<span>Personal bests and calories</span>',
+    s6: 'Explorer<span>Every road you ride lights up</span>',
+    s7: 'Badges and spots<span>Tiered badges, favourite spots</span>',
+    s8: 'Routes<span>Distance, climb, turns</span>',
+    s9: 'Share card<span>Dark, light or transparent</span>',
+    featTitle: 'What it does', featSub: 'Made for an old Android phone on your handlebars.',
+    f1t: 'Record rides', f1d: 'Speed, distance, time, climb and calories. Keeps recording with the screen off.',
+    f2t: 'Stats and goals', f2d: 'Weekly goal, streaks, personal records and an 8-week chart.',
+    f3t: 'Explorer', f3d: 'Every road you ride lights up the map. Level up and collect badges.',
+    f4t: 'Routes and navigation', f4d: 'Plan or import a GPX route, see the climbs, then follow it turn by turn.',
+    f5t: 'Share', f5d: 'A ride card for your story, plus GPX files for Strava and Komoot.',
+    f6t: 'Private and safe', f6d: 'No account and no server. Back up to a file any time, restore on a new phone.',
+    instTitle: 'How to install', instSub: 'Mooterio is not on the Play Store yet, so you install the APK file directly. You only do this once.',
+    i1t: 'Download the APK', i1d: 'Open this page on your Android phone and tap Download.',
+    i2t: 'Open the file', i2d: 'Tap the download notification, or open mooterio.apk from your Download folder.',
+    i3t: 'Allow the install', i3d: 'If you see "Install unknown apps", allow it for your browser or file app.',
+    i4t: 'Get past Play Protect', i4d: 'Play Protect may warn you because the app is not from the Play Store. Tap "More details", then "Install anyway".',
+    i5t: 'Start riding', i5d: 'Allow location and notifications, then tap Start ride.',
+    faqTitle: 'Questions',
+    q1: 'Is it free?', a1: 'Yes, free. No ads, no subscription, no account.',
+    q2: 'Where is my data stored?', a2: 'Only on your phone. Mooterio has no server, so nothing is sent to anyone. Use Settings → Back up rides to keep a copy.',
+    q3: 'How do I update?', a3: 'Download the latest APK from this page and install it over the old version. All your rides are kept.',
+    q4: 'Does it need internet?', a4: 'Recording works fully offline. Internet is only needed to plan routes and load the map for new areas.',
+    q5: 'Which phones work?', a5: 'Android 7 or newer with a 64-bit processor (almost every phone since 2017). Not available for iPhone yet.',
+    q6: 'Why is there a security warning when installing?', a6: 'Android warns about every app from outside the Play Store. Mooterio only asks for location (to record) and notifications (to show it is recording).',
+    finalTitle: 'Ready to ride?', finalSub: 'Free for every cyclist. If you like it, follow along for the next features.',
+    foot: 'Made by a cyclist, for cyclists.', allver: 'All versions', map: 'Map',
+  },
+};
+
+function setLang(lang) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t[el.dataset.i18nHtml]; });
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) {}
+const q = new URLSearchParams(location.search).get('lang');
+setLang(q === 'en' || q === 'id' ? q : saved || ((navigator.language || 'id').toLowerCase().startsWith('id') ? 'id' : 'en'));
+
+// Hide social links that have no address yet.
+document.querySelectorAll('[data-social]').forEach((a) => { if (!a.getAttribute('href')) a.hidden = true; });
+const social = document.getElementById('social');
+if (![...social.children].some((a) => !a.hidden)) social.hidden = true;
+</script>
+</body>
+</html>
