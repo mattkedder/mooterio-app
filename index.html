@@ -106,6 +106,7 @@
   footer { color: var(--text2); font-size: 14px; text-align: center; padding: 30px 0 50px; }
   footer a { color: var(--text2); }
 
+  #why .sub { font-size: 22px; font-style: italic; font-weight: 600; color: #C6F65A; }
   .story { display: grid; gap: 14px; }
   @media (min-width: 860px) { .story { grid-template-columns: 1.1fr 1fr; align-items: stretch; } }
   .name { background: linear-gradient(160deg, #1D2A12, var(--surface) 70%); border-radius: 28px; padding: 30px 26px; display: flex; flex-direction: column; justify-content: center; }
@@ -120,7 +121,7 @@
   .who { background: var(--surface); border-radius: var(--radius); padding: 20px 22px; }
   .who .tag { display: inline-block; font-size: 13px; font-weight: 800; color: #C6F65A; background: var(--green-soft); border-radius: 999px; padding: 4px 10px; margin-bottom: 10px; }
   .who h3 { margin: 0 0 6px; font-size: 19px; }
-  .who p { margin: 0; color: var(--text2); font-size: 15px; }
+  .who p { margin: 0; color: var(--text2); font-size: 16px; }
   .quote { font-style: italic; color: var(--text); }
 
   [hidden] { display: none !important; }
@@ -169,33 +170,33 @@
   <section id="why">
     <div class="wrap">
       <h2 data-i18n="whyTitle">Kenapa Mooterio?</h2>
-      <p class="sub" data-i18n="whySub">Cycle computer itu mahal. HP lama di laci itu gratis.</p>
+      <p class="sub" data-i18n="whySub">Alon-alon asal muter.</p>
       <div class="story">
         <div class="name">
           <div class="eq">
-            <span>muter<small data-i18n="eq1">putar, berputar</small></span>
+            <span>muter<small data-i18n="eq1">berputar</small></span>
             <span class="op">+</span>
-            <span class="g">io<small data-i18n="eq2">input / output</small></span>
+            <span class="g">io<small data-i18n="eq2">masuk / keluar</small></span>
           </div>
           <div class="eq res"><span class="op">=</span><span>mooterio<span class="g">.</span></span></div>
-          <p data-i18n="name1">Dari kata "muter": roda berputar, pedal berputar, dan kamu muter-muter cari jalan baru. Ditambah "io": data gowesmu masuk dan keluar sesukamu, dalam bentuk file GPX dan backup.</p>
-          <p data-i18n="name2">Aplikasi pribadi yang hemat daya, jalan offline, menyimpan progres, dan menyimpan rute. Tanpa akun, tanpa server, tanpa langganan.</p>
+          <p data-i18n="name1">Roda muter, kita muter-muter cari jalan. Data masuk, data keluar.</p>
+          <p data-i18n="name2">Hemat daya. Bisa offline. Progres dan rute tersimpan.</p>
         </div>
         <div class="forwho">
           <div class="who">
             <span class="tag" data-i18n="w1tag">Kaum mendang-mending</span>
-            <h3 data-i18n="w1t">Hemat, in this economy</h3>
-            <p data-i18n="w1d">Daripada beli cycle computer jutaan, mending upgrade HP kentang di laci jadi cycle computer. Pasang di setang, hemat baterai, langsung gowes.</p>
+            <h3 data-i18n="w1t">Mending HP kentang</h3>
+            <p data-i18n="w1d">daripada beli cycle computer jutaan.</p>
           </div>
           <div class="who">
             <span class="tag" data-i18n="w2tag">Penjelajah jalur tikus</span>
-            <h3 class="quote" data-i18n="w2t">"Ah, rute ini mah nggak ada di Google Maps"</h3>
-            <p data-i18n="w2d">Rekam jalur kebun, gang, dan jalan setapak yang kamu lewati, lalu share file GPX-nya ke teman. Biar mereka bisa ikut rutenya juga.</p>
+            <h3 class="quote" data-i18n="w2t">"Rutenya nggak ada di Google Maps"</h3>
+            <p data-i18n="w2d">Rekam, lalu share GPX-nya.</p>
           </div>
           <div class="who">
             <span class="tag" data-i18n="w3tag">Gowes pribadi</span>
             <h3 data-i18n="w3t">Datamu, milikmu</h3>
-            <p data-i18n="w3d">Progres, rekor, dan rute tersimpan di HP kamu sendiri. Bisa offline, dan bisa di-backup kapan saja.</p>
+            <p data-i18n="w3d">Tanpa akun. Semua di HP sendiri.</p>
           </div>
         </div>
       </div>
@@ -301,13 +302,13 @@ const T = {
     lead: 'Rekam gowes, lihat progres, jelajahi peta, dan ikuti rute. Tanpa akun, tanpa langganan. Semua data tetap di HP kamu.',
     download: 'Download APK', howto: 'Cara install', meta: 'Versi',
     p1: 'Bisa offline', p2: 'Tanpa akun', p3: 'Tanpa iklan',
-    whyTitle: 'Kenapa Mooterio?', whySub: 'Cycle computer itu mahal. HP lama di laci itu gratis.',
-    eq1: 'putar, berputar', eq2: 'input / output',
-    name1: 'Dari kata "muter": roda berputar, pedal berputar, dan kamu muter-muter cari jalan baru. Ditambah "io": data gowesmu masuk dan keluar sesukamu, dalam bentuk file GPX dan backup.',
-    name2: 'Aplikasi pribadi yang hemat daya, jalan offline, menyimpan progres, dan menyimpan rute. Tanpa akun, tanpa server, tanpa langganan.',
-    w1tag: 'Kaum mendang-mending', w1t: 'Hemat, in this economy', w1d: 'Daripada beli cycle computer jutaan, mending upgrade HP kentang di laci jadi cycle computer. Pasang di setang, hemat baterai, langsung gowes.',
-    w2tag: 'Penjelajah jalur tikus', w2t: '"Ah, rute ini mah nggak ada di Google Maps"', w2d: 'Rekam jalur kebun, gang, dan jalan setapak yang kamu lewati, lalu share file GPX-nya ke teman. Biar mereka bisa ikut rutenya juga.',
-    w3tag: 'Gowes pribadi', w3t: 'Datamu, milikmu', w3d: 'Progres, rekor, dan rute tersimpan di HP kamu sendiri. Bisa offline, dan bisa di-backup kapan saja.',
+    whyTitle: 'Kenapa Mooterio?', whySub: 'Alon-alon asal muter.',
+    eq1: 'berputar', eq2: 'masuk / keluar',
+    name1: 'Roda muter, kita muter-muter cari jalan. Data masuk, data keluar.',
+    name2: 'Hemat daya. Bisa offline. Progres dan rute tersimpan.',
+    w1tag: 'Kaum mendang-mending', w1t: 'Mending HP kentang', w1d: 'daripada beli cycle computer jutaan.',
+    w2tag: 'Penjelajah jalur tikus', w2t: '"Rutenya nggak ada di Google Maps"', w2d: 'Rekam, lalu share GPX-nya.',
+    w3tag: 'Gowes pribadi', w3t: 'Datamu, milikmu', w3d: 'Tanpa akun. Semua di HP sendiri.',
     shotsTitle: 'Lihat isinya', shotsSub: 'Tampilan asli aplikasi. Geser untuk melihat semua layar.',
     s1: 'Sekali tekan, langsung gowes<span>Status GPS dan target mingguan</span>',
     s2: 'Ringkasan gowes<span>Jarak, waktu, kecepatan, kalori</span>',
@@ -348,13 +349,13 @@ const T = {
     lead: 'Record rides, track progress, explore the map and follow routes. No account, no subscription. All your data stays on your phone.',
     download: 'Download APK', howto: 'How to install', meta: 'Version',
     p1: 'Works offline', p2: 'No account', p3: 'No ads',
-    whyTitle: 'Why Mooterio?', whySub: 'Cycle computers are expensive. The old phone in your drawer is free.',
-    eq1: 'Indonesian for "spin, go round"', eq2: 'input / output',
-    name1: 'From the Indonesian word "muter": wheels spinning, pedals turning, and you riding around looking for new roads. Plus "io": your ride data goes in and out as you like, as GPX files and backups.',
-    name2: 'A personal app that saves battery, works offline, keeps your progress and saves your routes. No account, no server, no subscription.',
-    w1tag: 'The budget-minded', w1t: 'Saving money, in this economy', w1d: 'Instead of buying an expensive cycle computer, turn the slow old phone in your drawer into one. Mount it on your handlebars, save battery, and ride.',
-    w2tag: 'Back-road explorers', w2t: '"This route isn\'t even on Google Maps"', w2d: 'Record the farm tracks, alleys and footpaths you ride, then share the GPX file with friends so they can ride it too.',
-    w3tag: 'Personal riding', w3t: 'Your data, yours', w3d: 'Progress, records and routes stay on your own phone. Works offline, and you can back it up any time.',
+    whyTitle: 'Why Mooterio?', whySub: '"Alon-alon asal muter": slow is fine, as long as the wheels keep turning.',
+    eq1: 'to spin (Indonesian)', eq2: 'in / out',
+    name1: 'Wheels spin, we ride around finding roads. Data in, data out.',
+    name2: 'Saves battery. Works offline. Keeps your progress and routes.',
+    w1tag: 'The budget-minded', w1t: 'Use your old phone', w1d: 'instead of buying a pricey cycle computer.',
+    w2tag: 'Back-road explorers', w2t: '"That route isn\'t on Google Maps"', w2d: 'Record it, then share the GPX.',
+    w3tag: 'Personal riding', w3t: 'Your data, yours', w3d: 'No account. Everything stays on your phone.',
     shotsTitle: 'Take a look', shotsSub: 'Real screens from the app. Swipe to see them all.',
     s1: 'One tap to ride<span>GPS status and weekly goal</span>',
     s2: 'Ride summary<span>Distance, time, speed, calories</span>',
