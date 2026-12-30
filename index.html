@@ -155,6 +155,21 @@
   .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details p { margin: 0 0 20px; color: var(--text2); max-width: 46em; }
 
+  /* Patch notes, lines only */
+  .notes details { border-bottom: 1px solid var(--line); }
+  .notes summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+  .notes summary::-webkit-details-marker { display: none; }
+  .notes summary::after { content: "+"; margin-left: auto; color: var(--green); font-size: 24px; line-height: 1; transition: transform .25s; }
+  .notes details[open] summary::after { transform: rotate(45deg); }
+  .notes .ver { font-weight: 900; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .notes .new { background: var(--green); color: var(--on-green); font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .notes time { color: var(--text2); font-size: 14px; }
+  .notes ul { margin: 0 0 22px; padding: 0; list-style: none; max-width: 46em; }
+  .notes li { position: relative; padding: 4px 0 4px 22px; color: var(--text2); }
+  .notes li::before { content: "+"; position: absolute; left: 2px; color: var(--lime); font-weight: 900; }
+  .notes .more { display: inline-block; margin-top: 22px; color: var(--lime); font-weight: 800; }
+  .meta a { color: var(--text); font-weight: 700; }
+
   /* Final boss */
   .boss { text-align: center; position: relative; }
   .boss h2 { font-size: clamp(36px, 7vw, 64px); }
@@ -252,7 +267,7 @@
           </a>
           <a class="btn btn-ghost" href="#quest" data-i18n="howto">Cara install</a>
         </div>
-        <div class="meta"><span data-i18n="meta">Versi</span> 1.5.1 · ±47 MB · Android 7+</div>
+        <div class="meta"><a href="#notes"><span data-i18n="meta">Versi</span> <span id="ver">1.6.0</span></a> · ±47 MB · Android 7+</div>
       </div>
       <div class="stage" id="stage">
         <canvas id="map3d" aria-label="3D map: a ride lights up squares as it goes"></canvas>
@@ -272,6 +287,7 @@
       <h2 data-i18n="shotsTitle">Isi tasnya</h2>
       <p class="sub" data-i18n="shotsSub">Tampilan asli aplikasi. Geser untuk lihat semua.</p>
       <div class="shots">
+        <figure class="shot"><div class="phone"><img src="img/goal.webp" alt="Yearly goal" loading="lazy" width="480" height="974"></div><p data-i18n-html="s0"></p></figure>
         <figure class="shot"><div class="phone"><img src="img/home.webp" alt="Home" loading="lazy" width="480" height="975"></div><p data-i18n-html="s1"></p></figure>
         <figure class="shot"><div class="phone"><img src="img/exp1.webp" alt="Explorer" loading="lazy" width="480" height="975"></div><p data-i18n-html="s6"></p></figure>
         <figure class="shot"><div class="phone"><img src="img/exp2.webp" alt="Badges" loading="lazy" width="480" height="975"></div><p data-i18n-html="s7"></p></figure>
@@ -322,9 +338,19 @@
     </div>
   </section>
 
+  <section id="notes" data-xp="30" data-badge="b6">
+    <div class="wrap reveal notes">
+      <div class="lvl" data-i18n="lp">Level 4 · Patch notes</div>
+      <h2 data-i18n="noteTitle">Yang baru</h2>
+      <p class="sub" data-i18n="noteSub">Update tinggal install di atas versi lama. Data gowes tetap aman.</p>
+      <div id="notelist"></div>
+      <a class="more" href="https://github.com/mattkedder/mooterio-app/releases" data-i18n="noteAll">Lihat semua versi di GitHub</a>
+    </div>
+  </section>
+
   <section data-xp="40" data-badge="b4">
     <div class="wrap reveal faq">
-      <div class="lvl" data-i18n="l4">Level 4 · Tanya NPC</div>
+      <div class="lvl" data-i18n="l4">Level 5 · Tanya NPC</div>
       <h2 data-i18n="faqTitle">Pertanyaan</h2>
       <details><summary data-i18n="q1">Gratis?</summary><p data-i18n="a1">Gratis. Tanpa iklan, tanpa langganan, tanpa akun.</p></details>
       <details><summary data-i18n="q2">Data saya disimpan di mana?</summary><p data-i18n="a2">Hanya di HP kamu. Tidak ada server. Pakai Settings → Back up rides untuk simpan salinan.</p></details>
@@ -374,6 +400,7 @@ const T = {
     lead: 'Ubah HP lama jadi cycle computer. Setiap tapak ban yang kamu lalui akan tercatat dalam histori, menambah XP, dan menjadi memori. Gratis, ringan, offline, tanpa akun.',
     download: 'Download APK', howto: 'Cara install', meta: 'Versi', cSq: 'kotak',
     l1: 'Level 1 · Inventori', shotsTitle: 'Isi tasnya', shotsSub: 'Tampilan asli aplikasi. Geser untuk lihat semua.',
+    s0: 'Target setahun<span>4 pertanyaan, target yang pas</span>',
     s1: 'Sekali tekan, gowes<span>GPS siap, target mingguan</span>',
     s2: 'Ringkasan gowes<span>Jarak, waktu, kecepatan, kalori</span>',
     s3: 'Tanjakan dan rekor<span>Elevasi, rekor baru, +XP</span>',
@@ -387,26 +414,27 @@ const T = {
     f1t: 'Rekam gowes', f1d: 'Kecepatan, jarak, tanjakan, kalori. Tetap jalan walau layar mati.',
     f3t: 'Buka peta', f3d: 'Setiap jalan yang kamu lewati menyala. Kumpulkan kotak, area, dan region.',
     f2t: 'Badge dan rekor', f2d: 'Badge bertingkat dari perunggu sampai platinum, plus rekor pribadi.',
-    f4t: 'Streak mingguan', f4d: 'Pasang target mingguan, jaga streak-nya tetap menyala.',
+    f4t: 'Target setahun', f4d: 'Jawab 4 pertanyaan, dapat target yang sesuai kemampuanmu. Jaga streak mingguannya tetap menyala.',
     f5t: 'Jalur rahasia', f5d: 'Rute nggak ada di Google Maps? Rekam, lalu share GPX-nya ke teman.',
-    f6t: 'Mode hemat', f6d: 'Hemat baterai, bisa offline, tanpa akun. HP kentang pun kuat.',
+    f6t: 'Mode hemat', f6d: 'Matikan peta dari layar gowes biar baterai awet, rekaman tetap jalan. HP kentang pun kuat.',
     l3: 'Level 3 · Quest', instTitle: 'Pasang Mooterio', instSub: 'Belum ada di Play Store, jadi install dari file APK. Centang tiap langkah.',
     i1t: 'Download APK', i1d: 'Buka halaman ini di HP Android, tekan Download.',
     i2t: 'Buka file-nya', i2d: 'Tekan notifikasi download, atau buka mooterio.apk di folder Download.',
     i3t: 'Izinkan install', i3d: 'Muncul "Install aplikasi tidak dikenal"? Izinkan untuk browser atau aplikasi file.',
     i4t: 'Lewati Play Protect', i4d: 'Ada peringatan? Pilih "Detail selengkapnya", lalu "Tetap install".',
-    i5t: 'Gowes pertama', i5d: 'Izinkan lokasi dan notifikasi, lalu tekan Start ride.',
-    l4: 'Level 4 · Tanya NPC', faqTitle: 'Pertanyaan',
+    i5t: 'Gowes pertama', i5d: 'Izinkan lokasi dan notifikasi, lalu tekan Mulai gowes.',
+    l4: 'Level 5 · Tanya NPC', faqTitle: 'Pertanyaan',
     q1: 'Gratis?', a1: 'Gratis. Tanpa iklan, tanpa langganan, tanpa akun.',
-    q2: 'Data saya disimpan di mana?', a2: 'Hanya di HP kamu. Tidak ada server. Pakai Settings → Back up rides untuk simpan salinan.',
+    q2: 'Data saya disimpan di mana?', a2: 'Hanya di HP kamu. Tidak ada server. Pakai Setelan → Cadangkan gowes untuk simpan salinan.',
     q3: 'Cara update?', a3: 'Download APK terbaru di sini dan install di atas versi lama. Data gowes tetap aman.',
     q4: 'Butuh internet?', a4: 'Merekam bisa offline. Internet hanya untuk merencanakan rute dan memuat peta area baru.',
     q5: 'HP apa saja bisa?', a5: 'Android 7 ke atas, prosesor 64-bit (hampir semua HP sejak 2017). Belum ada untuk iPhone.',
     q6: 'Kenapa ada peringatan saat install?', a6: 'Android memberi peringatan untuk semua aplikasi dari luar Play Store. Mooterio hanya minta izin lokasi dan notifikasi.',
+    lp: 'Level 4 · Patch notes', noteTitle: 'Yang baru', noteSub: 'Update tinggal install di atas versi lama. Data gowes tetap aman.', noteAll: 'Lihat semua versi di GitHub', noteNew: 'Terbaru',
     l5: 'Boss level', finalTitle: 'Siap muter?', finalSub: 'Si HP lama di laci akhirnya punya misi baru lagi.',
     foot: 'Dibuat dengan', by: 'oleh', allver: 'Semua versi', map: 'Peta',
     tBadge: 'Badge terbuka', tLevel: 'Naik level!', tQuest: 'Quest selesai', tDl: 'Misi dimulai',
-    b1: 'Tukang intip', b2: 'Ahli skill', b3: 'Siap install', b4: 'Banyak tanya', b5: 'Sampai garis finish',
+    b1: 'Tukang intip', b2: 'Ahli skill', b3: 'Siap install', b4: 'Banyak tanya', b5: 'Sampai garis finish', b6: 'Pembaca patch notes',
     qDone: 'Pasang Mooterio', dlMsg: 'Download berjalan. Selamat gowes!',
   },
   en: {
@@ -417,6 +445,7 @@ const T = {
     lead: 'Turn an old phone into a cycle computer. Every tyre track you leave is saved to your history, earns XP and becomes a memory. Free, light, offline, no account.',
     download: 'Download APK', howto: 'How to install', meta: 'Version', cSq: 'squares',
     l1: 'Level 1 · Inventory', shotsTitle: "What's in the bag", shotsSub: 'Real screens from the app. Swipe to see them all.',
+    s0: 'Yearly goal<span>4 questions, a goal that fits</span>',
     s1: 'One tap to ride<span>GPS ready, weekly goal</span>',
     s2: 'Ride summary<span>Distance, time, speed, calories</span>',
     s3: 'Climbs and records<span>Elevation, new records, +XP</span>',
@@ -430,29 +459,60 @@ const T = {
     f1t: 'Record rides', f1d: 'Speed, distance, climb, calories. Keeps going with the screen off.',
     f3t: 'Reveal the map', f3d: 'Every road you ride lights up. Collect squares, areas and regions.',
     f2t: 'Badges and records', f2d: 'Tiered badges from bronze to platinum, plus personal records.',
-    f4t: 'Weekly streak', f4d: 'Set a weekly goal and keep the streak alive.',
+    f4t: 'Yearly goal', f4d: 'Answer 4 questions and get a goal that fits you. Keep the weekly streak alive.',
     f5t: 'Secret routes', f5d: 'Route not on Google Maps? Record it, then share the GPX with friends.',
-    f6t: 'Saver mode', f6d: 'Saves battery, works offline, no account. Even a potato phone can do it.',
+    f6t: 'Saver mode', f6d: 'Turn the map off on the ride screen to save battery; it keeps recording. Even a potato phone can do it.',
     l3: 'Level 3 · Quest', instTitle: 'Install Mooterio', instSub: 'Not on the Play Store yet, so you install the APK file. Tick each step.',
     i1t: 'Download the APK', i1d: 'Open this page on your Android phone and tap Download.',
     i2t: 'Open the file', i2d: 'Tap the download notification, or open mooterio.apk in your Download folder.',
     i3t: 'Allow the install', i3d: 'See "Install unknown apps"? Allow it for your browser or file app.',
     i4t: 'Get past Play Protect', i4d: 'A warning? Tap "More details", then "Install anyway".',
     i5t: 'First ride', i5d: 'Allow location and notifications, then tap Start ride.',
-    l4: 'Level 4 · Ask the NPC', faqTitle: 'Questions',
+    l4: 'Level 5 · Ask the NPC', faqTitle: 'Questions',
     q1: 'Is it free?', a1: 'Free. No ads, no subscription, no account.',
     q2: 'Where is my data?', a2: 'Only on your phone. There is no server. Use Settings → Back up rides to keep a copy.',
     q3: 'How do I update?', a3: 'Download the latest APK here and install it over the old one. Your rides stay safe.',
     q4: 'Does it need internet?', a4: 'Recording works offline. Internet is only for planning routes and loading the map in new areas.',
     q5: 'Which phones work?', a5: 'Android 7 or newer with a 64-bit processor (almost every phone since 2017). No iPhone version yet.',
     q6: 'Why a warning when installing?', a6: 'Android warns about every app from outside the Play Store. Mooterio only asks for location and notifications.',
+    lp: 'Level 4 · Patch notes', noteTitle: "What's new", noteSub: 'Install the update over your old version. Your rides stay safe.', noteAll: 'See every version on GitHub', noteNew: 'Latest',
     l5: 'Boss level', finalTitle: 'Ready to ride?', finalSub: 'The old phone in your drawer finally has a new mission.',
     foot: 'Made with', by: 'by', allver: 'All versions', map: 'Map',
     tBadge: 'Badge unlocked', tLevel: 'Level up!', tQuest: 'Quest complete', tDl: 'Mission started',
-    b1: 'Window shopper', b2: 'Skill master', b3: 'Ready to install', b4: 'Curious rider', b5: 'Reached the finish',
+    b1: 'Window shopper', b2: 'Skill master', b3: 'Ready to install', b4: 'Curious rider', b5: 'Reached the finish', b6: 'Patch notes reader',
     qDone: 'Install Mooterio', dlMsg: 'Download started. Enjoy the ride!',
   },
 };
+
+/* Every release: add it on top (date: 'YYYY-MM-DD'). The version under the Download button follows. */
+const RELEASES = [
+  { v: '1.6.0', date: '2026-12-31',
+    id: ['Target gowes setahun dari 4 pertanyaan', 'Peta bisa dimatikan langsung dari layar gowes, baterai lebih awet', 'Pilihan bahasa Indonesia dan Inggris'],
+    en: ['A yearly riding goal from 4 questions', 'Turn the map off right on the ride screen to save battery', 'Choose Indonesian or English'] },
+  { v: '1.5.1', date: '2026-12-27',
+    id: ['Kalau peta bikin aplikasi tertutup, peta dimatikan otomatis supaya tetap bisa merekam', 'Laporkan masalah, tanpa data gowes atau lokasi', 'Panduan baterai untuk Xiaomi, Redmi dan Poco'],
+    en: ['If the map makes the app close, it is switched off so you can still record', 'Report a problem, without rides or locations', 'Battery steps for Xiaomi, Redmi and Poco'] },
+  { v: '1.5.0', date: '2026-12-22',
+    id: ['Export gowes ke file FIT, format cycle computer'],
+    en: ['Export rides as FIT, the format bike computers use'] },
+  { v: '1.4.0', date: '2026-12-22',
+    id: ['Simpan gowes jadi rute', 'HP mati saat gowes? Buka lagi, lalu lanjut atau simpan', 'Peringatan kalau sinyal GPS hilang'],
+    en: ['Save a ride as a route', 'Phone died mid-ride? Open the app again, then continue or save', 'Warning when the GPS signal is lost'] },
+  { v: '1.3.0', date: '2026-12-22',
+    id: ['Download peta di sekitar rute untuk dipakai offline', 'Delapan rute siap coba di sekitar BSD, Bintaro, Rumpin dan Lebak'],
+    en: ['Download the map around a route for offline use', 'Eight ready-made routes around BSD, Bintaro, Rumpin and Lebak'] },
+  { v: '1.2.0', date: '2026-12-22',
+    id: ['Profil elevasi detail dan daftar tanjakan', 'Panah arah di garis rute', 'Mode peta penuh'],
+    en: ['Detailed elevation profile and climbs list', 'Direction arrows on the route line', 'Full-map view'] },
+];
+document.getElementById('ver').textContent = RELEASES[0].v;
+
+function renderNotes() {
+  const list = document.getElementById('notelist');
+  const open = [...list.children].map((d) => d.open); // keep what was open when the language changes
+  const day = (d) => new Date(d + 'T12:00').toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  list.innerHTML = RELEASES.map((r, i) => `<details${(open[i] ?? i === 0) ? ' open' : ''}><summary><span class="ver">v${r.v}</span>${i ? '' : `<span class="new">${t('noteNew')}</span>`}${r.date ? `<time datetime="${r.date}">${day(r.date)}</time>` : ''}</summary><ul>${r[LANG].map((n) => `<li>${n}</li>`).join('')}</ul></details>`).join('');
+}
 
 let LANG = 'id';
 const t = (k) => T[LANG][k];
@@ -497,6 +557,7 @@ function setLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  renderNotes();
   renderXp(false);
   try { localStorage.setItem('lang', lang); } catch (e) {}
 }
