@@ -113,6 +113,14 @@
   .shot span { display: block; color: var(--text2); font-weight: 500; font-size: 14px; }
 
   /* Skill tree: badges, no cards */
+  .muters { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px 16px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+  @media (min-width: 900px) { .muters { grid-template-columns: repeat(5, 1fr); } }
+  .muters li { text-align: center; }
+  .muters svg { display: block; width: 100%; max-width: 150px; margin: 0 auto 10px; background: #EAF3DE; border-radius: 26px; transition: transform .25s; }
+  .muters li:hover svg { transform: translateY(-6px) rotate(-4deg); }
+  .muters b { display: block; font-weight: 800; line-height: 1.25; }
+  .muters span { color: var(--green); font-size: 13px; font-weight: 800; }
+  @media (prefers-reduced-motion: reduce) { .muters svg { transition: none; } }
   .skills { display: grid; gap: 34px 26px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
   .skill { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
   .hex { width: 64px; height: 72px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--soft); display: grid; place-items: center; color: var(--lime); transition: transform .4s cubic-bezier(.2,1.6,.4,1), background .3s; }
@@ -267,7 +275,7 @@
           </a>
           <a class="btn btn-ghost" href="#quest" data-i18n="howto">Cara install</a>
         </div>
-        <div class="meta"><a href="#notes"><span data-i18n="meta">Versi</span> <span id="ver">1.6.0</span></a> · ±47 MB · Android 7+</div>
+        <div class="meta"><a href="#notes"><span data-i18n="meta">Versi</span> <span id="ver">1.7.0</span></a> · ±47 MB · Android 7+</div>
       </div>
       <div class="stage" id="stage">
         <canvas id="map3d" aria-label="3D map: a ride lights up squares as it goes"></canvas>
@@ -314,6 +322,15 @@
         <div class="skill"><div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div><div><h3 data-i18n="f5t">Jalur rahasia</h3><p data-i18n="f5d">Rute nggak ada di Google Maps? Rekam, lalu share GPX-nya ke teman.</p><div class="tier"><i></i><i></i><i></i></div></div></div>
         <div class="skill"><div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 6h2"/><path d="m10 13 2-3v4l2-3"/></svg></div><div><h3 data-i18n="f6t">Mode hemat</h3><p data-i18n="f6d">Hemat baterai, bisa offline, tanpa akun. HP kentang pun kuat.</p><div class="tier t3"><i></i><i></i><i></i></div></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="muter">
+    <div class="wrap reveal">
+      <div class="lvl" data-i18n="lm">Karakter baru</div>
+      <h2 data-i18n="muTitle">Kenalan sama Si Muter</h2>
+      <p class="sub" data-i18n="muSub">Ban kecil yang ikut naik level bareng kamu. Makin jauh gowes, makin lengkap perlengkapannya.</p>
+      <ul class="muters" id="muters"></ul>
     </div>
   </section>
 
@@ -390,6 +407,7 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <canvas id="confetti"></canvas>
 
+<script src="muter.js"></script>
 <script>
 const T = {
   id: {
@@ -417,6 +435,7 @@ const T = {
     f4t: 'Target setahun', f4d: 'Jawab 4 pertanyaan, dapat target yang sesuai kemampuanmu. Jaga streak mingguannya tetap menyala.',
     f5t: 'Jalur rahasia', f5d: 'Rute nggak ada di Google Maps? Rekam, lalu share GPX-nya ke teman.',
     f6t: 'Mode hemat', f6d: 'Matikan peta dari layar gowes biar baterai awet, rekaman tetap jalan. HP kentang pun kuat.',
+    lm: 'Karakter baru', muTitle: 'Kenalan sama Si Muter', muSub: 'Ban kecil yang ikut naik level bareng kamu. Makin jauh gowes, makin lengkap perlengkapannya.',
     l3: 'Level 3 · Quest', instTitle: 'Pasang Mooterio', instSub: 'Belum ada di Play Store, jadi install dari file APK. Centang tiap langkah.',
     i1t: 'Download APK', i1d: 'Buka halaman ini di HP Android, tekan Download.',
     i2t: 'Buka file-nya', i2d: 'Tekan notifikasi download, atau buka mooterio.apk di folder Download.',
@@ -462,6 +481,7 @@ const T = {
     f4t: 'Yearly goal', f4d: 'Answer 4 questions and get a goal that fits you. Keep the weekly streak alive.',
     f5t: 'Secret routes', f5d: 'Route not on Google Maps? Record it, then share the GPX with friends.',
     f6t: 'Saver mode', f6d: 'Turn the map off on the ride screen to save battery; it keeps recording. Even a potato phone can do it.',
+    lm: 'New character', muTitle: 'Meet Si Muter', muSub: 'A little tyre that levels up with you. The more you ride, the better his gear.',
     l3: 'Level 3 · Quest', instTitle: 'Install Mooterio', instSub: 'Not on the Play Store yet, so you install the APK file. Tick each step.',
     i1t: 'Download the APK', i1d: 'Open this page on your Android phone and tap Download.',
     i2t: 'Open the file', i2d: 'Tap the download notification, or open mooterio.apk in your Download folder.',
@@ -486,6 +506,9 @@ const T = {
 
 /* Every release: add it on top (date: 'YYYY-MM-DD'). The version under the Download button follows. */
 const RELEASES = [
+  { v: '1.7.0', date: '2026-12-31',
+    id: ['Si Muter, maskot level dengan sepuluh perlengkapan sepeda', 'Kartu "Naik level!" di ringkasan gowes', 'Koleksi Si Muter: lihat perlengkapan yang belum terbuka'],
+    en: ['Si Muter, a level mascot with ten sets of bike gear', 'A "Level up!" card in your ride summary', "Si Muter's collection: see the gear still to unlock"] },
   { v: '1.6.0', date: '2026-12-31',
     id: ['Target gowes setahun dari 4 pertanyaan', 'Peta bisa dimatikan langsung dari layar gowes, baterai lebih awet', 'Pilihan bahasa Indonesia dan Inggris'],
     en: ['A yearly riding goal from 4 questions', 'Turn the map off right on the ride screen to save battery', 'Choose Indonesian or English'] },
@@ -512,6 +535,18 @@ function renderNotes() {
   const open = [...list.children].map((d) => d.open); // keep what was open when the language changes
   const day = (d) => new Date(d + 'T12:00').toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   list.innerHTML = RELEASES.map((r, i) => `<details${(open[i] ?? i === 0) ? ' open' : ''}><summary><span class="ver">v${r.v}</span>${i ? '' : `<span class="new">${t('noteNew')}</span>`}${r.date ? `<time datetime="${r.date}">${day(r.date)}</time>` : ''}</summary><ul>${r[LANG].map((n) => `<li>${n}</li>`).join('')}</ul></details>`).join('');
+}
+
+/* ---------- Si Muter: [level, Indonesian, English] ---------- */
+const MUTERS = [
+  [1, 'Penjelajah Pemula', 'Rookie Explorer'], [2, 'Penjelajah Kampung', 'Local Explorer'], [3, 'Pemburu Rute', 'Route Hunter'],
+  [4, 'Petualang Jalur', 'Trail Adventurer'], [5, 'Penjelajah Daerah', 'Regional Explorer'], [8, 'Pencari Jalan', 'Pathfinder'],
+  [12, 'Pengelana', 'Long Rider'], [16, 'Penyeberang Pulau', 'Island Crosser'], [20, 'Legenda Jalanan', 'Road Legend'],
+  [30, 'Penjelajah Legendaris', 'Legendary Explorer'],
+];
+function renderMuters() {
+  if (!window.muterXml) { document.getElementById('muter').hidden = true; return; }
+  document.getElementById('muters').innerHTML = MUTERS.map(([n, id, en]) => `<li>${muterXml(n).replace('<svg ', '<svg aria-hidden="true" ')}<span>Level ${n}</span><b>${LANG === 'id' ? id : en}</b></li>`).join('');
 }
 
 let LANG = 'id';
@@ -557,7 +592,7 @@ function setLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  renderNotes();
+  renderNotes(); renderMuters();
   renderXp(false);
   try { localStorage.setItem('lang', lang); } catch (e) {}
 }
